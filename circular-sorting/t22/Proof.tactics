@@ -1,0 +1,2 @@
+obtain ⟨legal, allRotations, _⟩ := CircularSorting22.checkedWitness
+exact ⟨⟨CircularSorting22.witness, legal, allRotations⟩, CircularSorting22.upper⟩

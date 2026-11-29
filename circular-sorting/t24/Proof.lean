@@ -2,14 +2,14 @@ import Lean
 
 /- Circular sorting by arbitrary transpositions. A target rotation can be
    absorbed by adding a constant to each label. In the cycle formulation of
-   Adin–Alon–Roichman, the swap distance to that target is 22 minus its cycle
-   count. Each orbit of a permutation on 22 points has one least element,
-   visible by visiting its first 22 iterates (including the starting point). -/
-namespace CircularSorting22
+   Adin–Alon–Roichman, the swap distance to that target is 24 minus its cycle
+   count. Each orbit of a permutation on 24 points has one least element,
+   visible by visiting its first 24 iterates (including the starting point). -/
+namespace CircularSorting24
 
-abbrev Label := Fin 22
+abbrev Label := Fin 24
 abbrev Order := Label → Label
-def labels := List.finRange 22
+def labels := List.finRange 24
 def legal (p : Order) := (labels.map p).Perm labels
 def shifted (p : Order) (k x : Label) := p x + k
 
@@ -18,26 +18,26 @@ def walk (f : Order) (x : Label) : Nat → Label
   | n + 1 => f (walk f x n)
 
 def leastInCycle (f : Order) (x : Label) :=
-  (List.range 22).all fun n => decide (x ≤ walk f x n)
+  (List.range 24).all fun n => decide (x ≤ walk f x n)
 def cycles (f : Order) := labels.countP (leastInCycle f)
-def distance (p : Order) (k : Label) := 22 - cycles (shifted p k)
+def distance (p : Order) (k : Label) := 24 - cycles (shifted p k)
 
 def entries : List Label :=
-  [3,20,6,10,11,15,4,1,21,14,18,16,7,5,9,2,0,19,8,12,13,17]
+  [12,7,5,20,18,9,14,22,3,8,23,13,0,11,1,16,21,2,10,15,6,4,19,17]
 def witness (i : Label) := entries[i.val]!
 
-def Witness19 : Prop :=
-  legal witness ∧ (∀ k, 19 ≤ distance witness k) ∧ distance witness 1 = 19
+def Witness21 : Prop :=
+  legal witness ∧ (∀ k, 21 ≤ distance witness k) ∧ distance witness 0 = 21
 
--- A worst-case distance of exactly 19, in max-min form.
-def Exact19 : Prop :=
-  (∃ p, legal p ∧ ∀ k, 19 ≤ distance p k) ∧
-  (∀ p, legal p → ∃ k, distance p k ≤ 19)
+-- A worst-case distance of exactly 21, in max-min form.
+def Exact21 : Prop :=
+  (∃ p, legal p ∧ ∀ k, 21 ≤ distance p k) ∧
+  (∀ p, legal p → ∃ k, distance p k ≤ 21)
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-theorem checkedWitness : Witness19 := by
-  unfold Witness19 legal
+theorem checkedWitness : Witness21 := by
+  unfold Witness21 legal
   decide +kernel
 
 private theorem fullPerm (xs ys : List Label) (nd : xs.Nodup)
@@ -63,7 +63,7 @@ private theorem permSum {xs ys : List Label} (h : xs.Perm ys) : xs.sum = ys.sum 
   | trans _ _ h1 h2 => exact h1.trans h2
 
 -- An even cyclic group has no permutation whose displacements are all
--- distinct: the sum of those displacements is 0, but 0+...+21 is 11 mod 22.
+-- distinct: the sum of those displacements is 0, but 0+...+23 is 12 mod 24.
 private theorem collision (p : Order) (hp : legal p) :
     ∃ a b : Label, a ≠ b ∧ a - p a = b - p b := by
   let d := fun x : Label => x - p x
@@ -115,7 +115,7 @@ private theorem fixedLeast (f : Order) (x : Label) (hx : f x = x) : leastInCycle
   simp [fixed]
 
 -- Two fixed points and the least point outside them represent three cycles.
-private theorem upper (p : Order) (hp : legal p) : ∃ k, distance p k ≤ 19 := by
+private theorem upper (p : Order) (hp : legal p) : ∃ k, distance p k ≤ 21 := by
   obtain ⟨a,b,ab,hd⟩ := collision p hp
   let k := a - p a
   let f := shifted p k
@@ -152,6 +152,12 @@ private theorem upper (p : Order) (hp : legal p) : ∃ k, distance p k ≤ 19 :=
     · exact lc)
   change labels.countP (fun x => x == a || x == b || x == c) ≤ cycles f at bound
   rw [three a b c ab ca cb] at bound
-  exact ⟨k, show 22 - cycles f ≤ 19 by omega⟩
+  exact ⟨k, show 24 - cycles f ≤ 21 by omega⟩
 
-end CircularSorting22
+end CircularSorting24
+
+theorem CircularSorting24.exactValue : CircularSorting24.Exact21 := by
+  obtain ⟨legal, allRotations, _⟩ := CircularSorting24.checkedWitness
+  exact ⟨⟨CircularSorting24.witness, legal, allRotations⟩, CircularSorting24.upper⟩
+
+#print axioms CircularSorting24.exactValue
