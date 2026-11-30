@@ -4,6 +4,25 @@
 
 The coefficient condition concerns the polynomial itself. Its inputs and outputs range over the whole extension field. We give two proofs. The first uses an induction that adds two variables at a time in odd characteristic. The second replaces the addition operation on a suitable subset of the input space. Both use the same test for the top coefficient.
 
+## Lean proof and verification
+
+Start with `FullTheorem`, `UpperBound`, and `Local` in [Proof.lean](Proof.lean). The final theorem, `PrimeFieldLPP.sharp_degree`, proves both attainment and the universal upper bound. The variable `K` ranges over all finite fields with more than three elements, and `n` ranges over all positive integers. In mathlib, `(⊥ : Subfield K)` is the prime subfield. The witness is an actual `MvPolynomial` with coefficients in that subfield. Its evaluation in `K` is bijective on every coordinate line, each individual degree is at most $q-2$, and its total degree is $n(q-2)$.
+
+The formal proof follows the two-variable induction in odd characteristic. In characteristic two it adds one on the binary subcube $\{0,1\}^n$. The interpolation step proves that the weighted moment gives the top coefficient, and uniqueness of reduced interpolation gives the upper bound for arbitrary extension-field coefficients. The separate odd-characteristic switching proof below is included for mathematical review.
+
+To replay with Lean and Lake installed, run these commands from this folder. The project pins Lean 4.19.0 and the matching mathlib revision.
+
+```sh
+lake update
+lake env lean Proof.lean
+```
+
+SchemaTeach returned `verified` for `PrimeFieldLPP.SharpDegreeTheorem` on Lean 4.19.0. The kernel reported exactly `propext`, `Classical.choice`, and `Quot.sound`. The last line of the Lean file prints the same axiom report. To reproduce the SchemaTeach check from this folder, use the following arguments with the local harness launcher.
+
+```text
+check --project . --lake lake --lean lean --spec Proof.lean --goal PrimeFieldLPP.SharpDegreeTheorem --tactics Verify.tactics --timeout 240
+```
+
 ## The coefficient test
 
 Write $K=\mathbb F_q$. A function $F:K^n\to K$ is a *local permutation* if fixing any $n-1$ inputs gives a bijection in the remaining input. Its *reduced polynomial* has degree at most $q-1$ in each variable. To obtain it, interpolate in each coordinate using the point indicators

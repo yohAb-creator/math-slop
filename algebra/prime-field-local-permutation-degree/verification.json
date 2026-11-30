@@ -1,0 +1,18 @@
+{
+  "checker": "SchemaTeach",
+  "goal": "PrimeFieldLPP.SharpDegreeTheorem",
+  "status": "verified",
+  "lean_version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "diagnostics": "'PrimeFieldLPP.sharp_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'schemaTeachHarnessChecked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "sha256_utf8_lf": {
+    "Proof.lean": "0e23382d2ebe34729e9cd0527f0bf51863d1caf14d01454d6ba232519acbe655",
+    "Verify.tactics": "bba62cfb1a417e153722e2aa6abf568b58f3749a38d236fdc07e6cc6741e1c11",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "1bd4cfedbf8634371427aed79b1c83871bbb95fb66ac577e76b9440ec577b977"
+  }
+}
