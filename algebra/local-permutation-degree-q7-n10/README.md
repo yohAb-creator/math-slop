@@ -36,6 +36,21 @@ The polynomial $6+4X^3+3X^4$ takes precisely these seven values, so it is the re
 
 ## Verification and prior work
 
+The [Lean proof](Proof.lean) defines the recurrence over `ZMod 7` and identifies its unique reduced representative in mathlib's `MvPolynomial (Fin 10) (ZMod 7)`. The statement `SevenCounterexample.ExactDegree` specifies its total degree and the coefficients of the two monomials used above. The table entries are intermediate certificates. Lean checks the initial row, all nine transitions, and the coefficient extraction identity that connects them to the polynomial.
+
+To replay the kernel check from this folder with Lean and Lake installed, run
+
+~~~sh
+lake update
+lake env lean Proof.lean
+~~~
+
+SchemaTeach returned `verified` on Lean 4.19.0. The [verification record](verification.json) contains the source hashes and the three axioms reported by the kernel, `propext`, `Classical.choice`, and `Quot.sound`. To run the same theorem through SchemaTeach, use the following arguments with the harness launcher from this folder.
+
+~~~text
+check --project . --lake lake --lean lean --spec Proof.lean --goal SevenCounterexample.ExactDegree --tactics Verify.tactics --timeout 360
+~~~
+
 Run the [verification script](verify.py) from this folder with Python 3.8 or later. It computes the nine tables and interpolates the last one, using only the standard library.
 
 ~~~sh

@@ -1,0 +1,18 @@
+{
+  "checker": "SchemaTeach",
+  "goal": "SevenCounterexample.ExactDegree",
+  "status": "verified",
+  "lean_version": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "diagnostics": "'SevenCounterexample.exact_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'schemaTeachHarnessChecked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "sha256_utf8_lf": {
+    "Proof.lean": "8bb9b866d207f8b75bf7c094eb268165d620e6569421c32f2630c34da21d4521",
+    "Verify.tactics": "e0c2583bf6e50a6139a96640aedad9f6a22c0c95a15fcd9aafef4464e0fba522",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "83c912eb2ac0e406436d67d627e4a9173513209dbb6337499adb8e47d6d78d6b"
+  }
+}
