@@ -1,0 +1,85 @@
+{
+  "status": "verified",
+  "scope": "The four named Lean propositions only. The papers include additional written arguments.",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "runner": "python check_unit_fraction_papers.py",
+  "environment": "Lean and the pinned Mathlib build on PATH and LEAN_PATH, respectively.",
+  "harness": "SchemaTeach",
+  "entry_point": "CheckUnitFractions.lean",
+  "goals": [
+    {
+      "goal": "CriticalCyclicGoal",
+      "source": "CriticalCyclic.lean",
+      "proof": "CriticalCyclic.tactics",
+      "theorem": "graphAnalyticCheck",
+      "status": "verified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "goal": "FanoMultiplicityGoal",
+      "source": "FanoMultiplicity.lean",
+      "proof": "FanoMultiplicity.tactics",
+      "theorem": "multiplicityAnalyticCheck",
+      "status": "verified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "goal": "FanoVolumeGoal",
+      "source": "FanoVolume.lean",
+      "proof": "FanoVolume.tactics",
+      "theorem": "volumeAnalyticCheck",
+      "status": "verified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "goal": "PolynomialCoversGoal",
+      "source": "PolynomialCovers.lean",
+      "proof": "PolynomialCovers.tactics",
+      "theorem": "polynomialCoverCheck",
+      "status": "verified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "finite_checks": [
+    "critical_groups_check.py",
+    "fano_equality_check.py",
+    "fano_volume_check.py",
+    "polynomial_cover_check.py"
+  ],
+  "hash_encoding": "SHA-256 of UTF-8 text with LF line endings",
+  "source_hashes": {
+    "CheckUnitFractions.lean": "fe80846c3b9496c45d39f235276f4bbaf1f97024e6e1a9770a8000a32f638978",
+    "CriticalCyclic.lean": "16f6a8fca5760431524ea08761a475ccc32591a2fe766e3ad9255ce761e78b89",
+    "CriticalCyclic.tactics": "bfcc907e929ca68db2e0dc8b9fd04fa9fe991feda6762404f098d20f8fe294d2",
+    "FanoMultiplicity.lean": "0d85e1723ca023f57fca0d3ddca76e2d4739f849f9f97d9d614a90b80e294c3d",
+    "FanoMultiplicity.tactics": "8265fece07243e9edc7ec9f0a342f63b0421e0851aa176a0e199cf85341727da",
+    "FanoVolume.lean": "efcc4b4534acc2a251f60e1ada60fb1c444388952da22b4844f5ab12b7fab259",
+    "FanoVolume.tactics": "39f4f48d965adae54319d215059e2c300fa766cdf8e710e37864064dcfdebde1",
+    "PolynomialCovers.lean": "c7f97baefea311c6abe312e6d05123e39b4ecd94aa5161421fd788d769ab0e1e",
+    "PolynomialCovers.tactics": "037ad2d2453248229c9f8985e534e927d812cdcc4f4acd03d7937089ba6e132a",
+    "check_unit_fraction_papers.py": "916c5638eb11bdc09f19b328c01d52a1bb22a8471e248252f6184de539b5d09f",
+    "critical_groups_check.py": "d25bf2f65866fe908450c2d8f4eaa71e88ec1b68a536d3513614c857d0baf080",
+    "fano_equality_check.py": "407bbc22d7f65847a46927ec3f974b14eec8790274054f218f288e3617893405",
+    "fano_volume_check.py": "b74c6b030c14e6ca623cdcdedb03bd54025685526d3b6679294de75bdd5bbee5",
+    "lakefile.toml": "c38ffbebe142c1b570aa49f49a7d423a7cb8ac16fed4d030cd853535d7986322",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "polynomial_cover_check.py": "4e8ea5fe9d22d8fc54b38ed9ed1e41d32b51fd9088ded364560830b4db969fa4"
+  }
+}
